@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
+<title>Mi colochita hermosa ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #08090c;
+  --white: #f5f0e9;
+  --muted: #aaa49e;
+  --gold: #c9aa80;
+  --line: rgba(255,255,255,.13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body.loading {
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--gold);
+  color: #08090c;
+}
+
+/* INTRO */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(ellipse at center, #27221e 0%, #101014 48%, #08090c 100%);
+  transition: opacity 1.4s ease, visibility 1.4s;
+}
+
+.intro.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-small {
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 11vw, 100px);
+  font-weight: 400;
+  line-height: .95;
+  margin-bottom: 25px;
+}
+
+.intro h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.intro p {
+  max-width: 350px;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+.enter-btn {
+  background: transparent;
+  border: 1px solid rgba(201,170,128,.65);
+  color: var(--white);
+  padding: 16px 35px;
+  letter-spacing: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.enter-btn:hover {
+  background: var(--gold);
+  color: #08090c;
+}
+
+/* MUSIC */
+
+.music {
+  position: fixed;
+  z-index: 90;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: rgba(8,9,12,.75);
+  backdrop-filter: blur(12px);
+  color: var(--white);
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.music-dot {
+  width: 7px;
+  height: 7px;
+  background: #777;
+  border-radius: 50%;
+}
+
+.music.playing .music-dot {
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .3; transform: scale(.7); }
+}
+
+/* GENERAL */
+
+section {
+  position: relative;
+}
+
+.container {
+  width: min(1050px, 88%);
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.heading em {
+  color: var(--gold);
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  font-weight: 300;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, rgba(8,9,12,.15), #08090c),
+    radial-gradient(ellipse at 50% 40%, #30271f 0%, #141319 45%, #08090c 100%);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(201,170,128,.09);
+  border-radius: 50%;
+  animation: rotate 35s linear infinite;
+}
+
+.hero::after {
+  width: 580px;
+  height: 580px;
+  animation-direction: reverse;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero .eyebrow {
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(58px, 12vw, 125px);
+  font-weight: 400;
+  line-height: .88;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero .description {
+  max-width: 430px;
+  margin: 35px auto;
+}
+
+.scroll {
+  display: inline-block;
+  margin-top: 40px;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 4px;
+  text-decoration: none;
+}
+
+.scroll::after {
+  content: "↓";
+  display: block;
+  font-size: 22px;
+  margin-top: 15px;
+  color: var(--gold);
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(9px); }
+}
+
+/* DEDICATION */
+
+.dedication {
+  padding: 150px 0;
+  text-align: center;
+}
+
+.dedication .description {
+  max-width: 650px;
+  margin: 35px auto 0;
+}
+
+.quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(24px, 4vw, 37px);
+  line-height: 1.5;
+  max-width: 780px;
+  margin: 55px auto 0;
+  color: #ddd2c4;
+}
+
+/* PHOTOS */
+
+.memories {
+  padding: 110px 0 150px;
+  background: #0d0e12;
+}
+
+.memories-header {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: linear-gradient(145deg, #27231f, #111218);
+  border: 1px solid var(--line);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .8s;
+}
+
+.photo:hover img {
+  transform: scale(1.07);
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+  pointer-events: none;
+}
+
+.photo-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  left: 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: white;
+}
+
+.photo-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.photo-empty span {
+  font-size: 35px;
+}
+
+/* LETTER */
+
+.letter-section {
+  padding: 150px 0;
+}
+
+.letter {
+  max-width: 780px;
+  margin: 55px auto 0;
+  padding: clamp(25px, 6vw, 65px);
+  border: 1px solid rgba(201,170,128,.25);
+  background: linear-gradient(145deg, #141419, #0b0c10);
+  position: relative;
+}
+
+.letter::before {
+  content: "✦";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg);
+  padding: 0 18px;
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.letter-top {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 40px;
+}
+
+.letter p {
+  color: #d0cbc5;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 3vw, 24px);
+  line-height: 1.75;
+  margin-bottom: 25px;
+  font-weight: 400;
+}
+
+.letter strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.signature {
+  margin-top: 55px;
+  text-align: right;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 27px;
+}
+
+/* FINAL */
+
+.final {
+  min-height: 85svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  background:
+    radial-gradient(ellipse at center, #29211d 0%, #111116 50%, #08090c 100%);
+}
+
+.final-content {
+  max-width: 700px;
+}
+
+.final-heart {
+  color: var(--gold);
+  font-size: 35px;
+  display: block;
+  margin-bottom: 35px;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+.final h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 10vw, 95px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.final h2 em {
+  color: var(--gold);
+}
+
+.final p {
+  color: var(--muted);
+  margin-top: 30px;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.final .sign {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-style: italic;
+  margin-top: 45px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid var(--line);
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .photo {
+    aspect-ratio: 3/4;
+  }
+
+  .music {
+    top: 12px;
+    right: 12px;
+    padding: 10px 13px;
+  }
+
+  .dedication, .letter-section {
+    padding: 100px 0;
+  }
+}
+
+@media(max-width: 390px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body class="loading">
+
+<!-- PANTALLA DE ENTRADA -->
+
+<div class="intro" id="intro">
+  <div class="intro-small">Una dedicatoria especial</div>
+  <h1>Para ti,<br><em>mi colochita.</em></h1>
+  <p>
+    Hay personas que llegan a nuestra vida
+    y terminan convirtiéndose en recuerdos
+    que queremos conservar para siempre.
+  </p>
+  <button class="enter-btn" id="enter">Descubrir mi mensaje</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="musicAudio" loop preload="none">
+  <source src="assets/musica.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicButton">
+  <span class="music-dot"></span>
+  <span id="musicText">ACTIVAR MÚSICA</span>
+</button>
+
+<!-- PORTADA -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Para una persona extraordinaria</div>
+    <h1>Mi colochita <span>hermosa.</span></h1>
+    <p class="description">
+      No todas las personas que llegan a nuestra vida
+      se convierten en alguien importante.
+      Algunas simplemente encuentran un lugar
+      en nuestro corazón y se quedan ahí.
+    </p>
+    <a class="scroll" href="#dedicacion">CONTINÚA LEYENDO</a>
+  </div>
+</section>
+
+<!-- DEDICATORIA -->
+
+<section class="dedication" id="dedicacion">
+  <div class="container reveal">
+    <div class="eyebrow">Antes de comenzar</div>
+    <h2 class="heading">
+      Si pudiera regalarte<br>
+      <em>algo...</em>
+    </h2>
+
+    <p class="description">
+      No sería algo material. Te regalaría la oportunidad
+      de verte con mis ojos, aunque fuera por un instante,
+      para que pudieras comprender lo especial que eres
+      y lo mucho que vales.
+    </p>
+
+    <div class="quote">
+      "Porque existen personas que no necesitan
+      hacer demasiado para convertirse en alguien
+      inolvidable."
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+
+<section class="memories">
+  <div class="container">
+    <div class="memories-header reveal">
+      <div class="eyebrow">Pequeños momentos</div>
+      <h2 class="heading">Nuestros <em>recuerdos.</em></h2>
+      <p class="description">
+        Cada fotografía guarda un pedacito de nuestra historia.
+      </p>
+    </div>
+
+    <div class="gallery">
+
+      <div class="photo reveal">
+        <img src="assets/foto1.jpg" alt="Nuestro recuerdo 1"
+             onerror="this.style.display='none'">
+        <div class="photo-empty"><span>♡</span>RECUERDO 01</div>
+        <div class="photo-caption">Un momento especial</div>
+      </div>
+
+      <div class="photo reveal">
+        <img src="assets/foto2.jpg" alt="Nuestro recuerdo 2"
+             onerror="this.style.display='none'">
+        <div class="photo-empty"><span>♡</span>RECUERDO 02</div>
+        <div class="photo-caption">Una bonita historia</div>
+      </div>
+
+      <div class="photo reveal">
+        <img src="assets/foto3.jpg" alt="Nuestro recuerdo 3"
+             onerror="this.style.display='none'">
+        <div class="photo-empty"><span>♡</span>RECUERDO 03</div>
+        <div class="photo-caption">Momentos únicos</div>
+      </div>
+
+      <div class="photo reveal">
+        <img src="assets/foto4.jpg" alt="Nuestro recuerdo 4"
+             onerror="this.style.display='none'">
+        <div class="photo-empty"><span>♡</span>RECUERDO 04</div>
+        <div class="photo-caption">Sonrisas que quedan</div>
+      </div>
+
+      <div class="photo reveal">
+        <img src="assets/foto5.jpg" alt="Nuestro recuerdo 5"
+             onerror="this.style.display='none'">
+        <div class="photo-empty"><span>♡</span>RECUERDO 05</div>
+        <div class="photo-caption">Una amistad especial</div>
+      </div>
+
+      <div class="photo reveal">
+        <img src="assets/foto6.jpg" alt="Nuestro recuerdo 6"
+             onerror="this.style.display='none'">
+        <div class="photo-empty"><span>♡</span>RECUERDO 06</div>
+        <div class="photo-caption">Para no olvidar</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+
+<section class="letter-section">
+  <div class="container">
+    <div class="memories-header reveal">
+      <div class="eyebrow">Algo que quiero que sepas</div>
+      <h2 class="heading">Unas palabras <em>para ti.</em></h2>
+      <p class="description">
+        Léelo con calma. Cada palabra está escrita con cariño.
+      </p>
+    </div>
+
+    <div class="letter reveal">
+      <div class="letter-top">UNA CARTA PARA MI COLOCHITA</div>
+
+      <p>
+        Si algún día ya no estoy aquí, quiero que sepas
+        que mi mayor deseo será que sigas adelante,
+        que cumplas cada uno de tus sueños y alcances
+        todas tus metas.
+      </p>
+
+      <p>
+        Nunca permitas que nadie te haga sentir menos
+        de lo que vales. Eres única, hermosa y divina,
+        y no existe nadie en este mundo que pueda
+        quitarte eso.
+      </p>
+
+      <p>
+        Si algún día encuentras al amor de tu vida,
+        de corazón espero que lleguen juntos hasta
+        viejitos, que te cuide, te respete y te ame
+        como la <strong>reina que eres.</strong>
+        Porque mereces eso y muchísimo más.
+      </p>
+
+      <p>
+        Eres una de las mejores personas que la vida
+        me ha permitido conocer y no sabes cuánto
+        agradezco que hayas tomado aquella iniciativa
+        la primera vez que nos conocimos.
+      </p>
+
+      <p>
+        Quizás no lo sepas, pero sin ti esta amistad
+        nunca habría sido posible, y hoy es una de las
+        cosas que más atesoro.
+      </p>
+
+      <p>
+        Te adoro y te quiero muchísimo. Le pido a Dios
+        que me preste vida para verte triunfar, cumplir
+        tus sueños y, sobre todo, verte feliz.
+        Quiero tener la oportunidad de celebrar cada
+        uno de tus logros y recordarte lo orgulloso
+        que estoy de ti.
+      </p>
+
+      <p>
+        Y si la vida no te lleva a encontrar ese amor
+        que tanto mereces, recuerda que siempre tendrás
+        a alguien que te quiere, te escucha y estará
+        dispuesto a apoyarte.
+      </p>
+
+      <p>
+        Y si algún día ya no puedo estar físicamente
+        a tu lado, quiero creer que, desde donde esté,
+        seguiré cuidándote de alguna manera.
+      </p>
+
+      <p>
+        Nunca olvides lo mucho que vales ni lo especial
+        que eres para mí.
+      </p>
+
+      <p><strong>Con muchísimo cariño, mi niña linda,
+      mi colochita hermosa. ❤️</strong></p>
+
+      <div class="signature">
+        Tu mejor amigo 🤜🏻🤛🏻
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+  <div class="final-content reveal">
+    <span class="final-heart">♡</span>
+
+    <div class="eyebrow">Y antes de que te vayas...</div>
+
+    <h2>
+      Nunca dejes<br>
+      de <em>brillar.</em>
+    </h2>
+
+    <p>
+      Que la vida te regale miles de motivos
+      para sonreír, sueños por cumplir
+      y personas que sepan valorar el corazón
+      tan bonito que tienes.
+      <br><br>
+      Gracias por existir y por formar parte
+      de mi historia.
+    </p>
+
+    <div class="sign">
+      Con cariño, tu mejor amigo.
+    </div>
+  </div>
+</section>
+
+<footer>
+  HECHO CON MUCHO CARIÑO · PARA MI COLOCHITA HERMOSA ♡
+</footer>
+
+<script>
+/* ENTRADA */
+
+const intro = document.getElementById("intro");
+const enter = document.getElementById("enter");
+const audio = document.getElementById("musicAudio");
+const musicButton = document.getElementById("musicButton");
+const musicText = document.getElementById("musicText");
+
+enter.addEventListener("click", () => {
+  intro.classList.add("hide");
+  document.body.classList.remove("loading");
+
+  audio.volume = 0.35;
+  audio.play().then(() => {
+    musicButton.classList.add("playing");
+    musicText.textContent = "MÚSICA ACTIVADA";
+  }).catch(() => {
+    musicText.textContent = "ACTIVAR MÚSICA";
+  });
+});
+
+/* CONTROL DE MÚSICA */
+
+musicButton.addEventListener("click", async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      musicButton.classList.add("playing");
+      musicText.textContent = "MÚSICA ACTIVADA";
+    } catch (error) {
+      musicText.textContent = "NO DISPONIBLE";
+    }
+  } else {
+    audio.pause();
+    musicButton.classList.remove("playing");
+    musicText.textContent = "MÚSICA PAUSADA";
+  }
+});
+
+/* ANIMACIONES AL DESPLAZARSE */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+/* GALERÍA: OCULTAR MARCADOR SI EXISTE FOTO */
+
+document.querySelectorAll(".photo img").forEach(img => {
+  img.addEventListener("load", () => {
+    const placeholder = img.parentElement.querySelector(".photo-empty");
+    if (placeholder) placeholder.style.display = "none";
+  });
+});
+</script>
+
+</body>
+      </html>
+      
